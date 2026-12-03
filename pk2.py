@@ -1,10 +1,11 @@
 import nltk
 nltk.download('brown')
-from nltk.corpus import brown
 nltk.download('universal_tagset') # загружаем стандартный список пос-тегов
+from nltk.corpus import brown
+from nltk import FreqDist
+
 tokens = brown.tagged_words(categories="science_fiction", tagset="universal")
 tags = [tag for word, tag in tokens] # извлекаем только пос-теги
-from nltk import FreqDist
 fd = FreqDist(tags) # получаем частотный словарь пос-тегов - "пос-тег": "кол-во"
 
 print(f'Всего слов: {len(tokens)}')
